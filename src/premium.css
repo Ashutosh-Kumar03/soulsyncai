@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --void: #030308;
+  --deep: #07071a;
+  --card: #0c0c1e;
+  --primary: #7C5CFF;
+  --primary-dim: rgba(124,92,255,0.15);
+  --accent: #64D4CB;
+  --gold: #F7C97C;
+  --text: #F0F0FF;
+  --muted: #6B7280;
+  --border: rgba(255,255,255,0.06);
+  --border-bright: rgba(124,92,255,0.3);
+  --glow: 0 0 40px rgba(124,92,255,0.25);
+  --glow-strong: 0 0 60px rgba(124,92,255,0.4), 0 0 120px rgba(124,92,255,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 300;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(124,92,255,0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124,92,255,0.5); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.97); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(124,92,255,0.3); }
+  50% { box-shadow: 0 0 50px rgba(124,92,255,0.6), 0 0 100px rgba(124,92,255,0.2); }
+}
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 30px) scale(0.95); }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.8; }
+}
+
+/* ── PREMIUM BUTTON ── */
+.btn-premium {
+  background: linear-gradient(135deg, #7C5CFF, #5b3fd4);
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 28px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 0 30px rgba(124,92,255,0.3);
+  letter-spacing: 0.02em;
+}
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: 0.5s;
+}
+.btn-premium:hover::before { left: 100%; }
+.btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(124,92,255,0.5), 0 8px 30px rgba(0,0,0,0.3);
+}
+.btn-premium:active { transform: translateY(0); }
+.btn-premium:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ── GLASS CARD ── */
+.glass {
+  background: rgba(12,12,30,0.8);
+  border: 1px solid rgba(255,255,255,0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ── INPUT ── */
+.premium-input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  color: #F0F0FF;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  padding: 13px 16px;
+  transition: all 0.2s;
+  width: 100%;
+}
+.premium-input::placeholder { color: rgba(255,255,255,0.2); }
+.premium-input:focus {
+  border-color: rgba(124,92,255,0.5);
+  background: rgba(124,92,255,0.06);
+  box-shadow: 0 0 0 3px rgba(124,92,255,0.08);
+}
+
+/* ── NOISE GRAIN ── */
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
